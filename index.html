@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#d8d8dc">
+  <title>Ada Sesuatu yang Ingin Aku Sampaikan</title>
+  <style>
+    :root {
+      --ink: #55545b;
+      --muted: #777680;
+      --paper: rgba(255,255,255,.76);
+      --accent: #8c8998;
+      --accent-dark: #716e7d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(135deg, #eeeeef 0%, #d9d9de 48%, #c9c9d0 100%);
+      display: grid; place-items: center; padding: 22px;
+    }
+    .shell { width: min(100%, 520px); }
+    .card {
+      min-height: 590px; padding: 42px 30px; border-radius: 28px;
+      background: var(--paper); border: 1px solid rgba(255,255,255,.8);
+      box-shadow: 0 18px 55px rgba(70,68,80,.12);
+      display: none; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center; animation: appear .55s ease;
+      backdrop-filter: blur(8px);
+    }
+    .card.active { display: flex; }
+    @keyframes appear { from {opacity:0; transform:translateY(9px)} to {opacity:1; transform:translateY(0)} }
+    .eyebrow { font: 11px Arial, sans-serif; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; }
+    h1 { font-size: clamp(30px, 7vw, 43px); line-height: 1.2; font-weight: 400; margin: 0 0 20px; }
+    p { font-size: 17px; line-height: 1.8; color: #696872; max-width: 365px; margin: 0 auto 18px; }
+    .small { font-size: 14px; color: #898792; }
+    .ornament { color: #a09daa; font-size: 25px; margin: 0 0 24px; }
+    button {
+      border: 0; border-radius: 999px; padding: 14px 25px; margin-top: 22px;
+      background: var(--accent); color: white; font: 14px Arial, sans-serif;
+      letter-spacing: .3px; cursor: pointer; transition: .2s ease;
+      box-shadow: 0 7px 18px rgba(90,87,105,.16);
+    }
+    button:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    button:focus-visible { outline: 3px solid #aaa6b5; outline-offset: 4px; }
+    .dots { display:flex; justify-content:center; gap:9px; margin: 20px 0 0; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#b8b6bf; }
+    .dot.active { background:#777482; width:20px; border-radius:8px; }
+    .hands { width: 170px; height: 130px; margin: 2px 0 24px; }
+    .message { display:none; margin-top:22px; padding:17px 20px; border-radius:18px; background:rgba(235,234,239,.9); font-size:17px; line-height:1.6; }
+    .message.show { display:block; animation: appear .45s ease; }
+    @media (max-width:420px) { .card { min-height: 560px; padding: 34px 22px; } }
+  </style>
+</head>
+<body>
+  <main class="shell" aria-live="polite">
+    <section class="card active" data-page="0">
+      <div class="eyebrow">sebuah pesan kecil</div>
+      <div class="ornament">✧</div>
+      <h1>Ada sesuatu yang ingin aku sampaikan...</h1>
+      <p class="small">Baca pelan-pelan, ya.</p>
+      <button onclick="goTo(1)">Lanjutkan</button>
+    </section>
+
+    <section class="card" data-page="1">
+      <div class="eyebrow">dari hati</div>
+      <div class="ornament">♡</div>
+      <h1>Aku minta maaf</h1>
+      <p>Aku benar-benar minta maaf, dan aku akan berusaha lebih baik.</p>
+      <p>Aku sadar sikap dan perkataanku bisa membuatmu kecewa. Aku tidak ingin menutupi kesalahanku dengan banyak alasan. Aku akan belajar dari ini dan membuktikannya lewat tindakan.</p>
+      <button onclick="goTo(2)">Lanjutkan</button>
+    </section>
+
+    <section class="card" data-page="2">
+      <div class="eyebrow">sebuah harapan</div>
+      <svg class="hands" viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi dua tangan yang saling menggenggam">
+        <path d="M20 88 C39 73 54 66 70 73 L96 91 C104 97 101 108 92 108 C86 108 78 102 71 98" stroke="#8E8997" stroke-width="7" stroke-linecap="round"/>
+        <path d="M200 88 C181 73 166 66 150 73 L124 91 C116 97 119 108 128 108 C134 108 142 102 149 98" stroke="#8E8997" stroke-width="7" stroke-linecap="round"/>
+        <path d="M70 98 L91 116 C98 122 106 117 104 110 L98 101" stroke="#8E8997" stroke-width="7" stroke-linecap="round"/>
+        <path d="M150 98 L129 116 C122 122 114 117 116 110 L122 101" stroke="#8E8997" stroke-width="7" stroke-linecap="round"/>
+        <path d="M98 91 L110 82 L122 91 L128 101 C131 108 123 114 117 109 L110 104 L103 109 C97 114 89 108 92 101 Z" fill="#C8BFCB" stroke="#8E8997" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M110 28 C105 19 91 23 94 35 C97 44 110 51 110 51 C110 51 123 44 126 35 C129 23 115 19 110 28Z" fill="#B9B2C0"/>
+      </svg>
+      <h1>Aku masih berharap</h1>
+      <p>Aku harap kita bisa kembali baik-baik saja, pelan-pelan, dengan saling mendengarkan dan menghargai perasaan satu sama lain.</p>
+      <p class="small">Aku juga mengerti kalau kamu butuh waktu.</p>
+      <button onclick="goTo(3)">Lanjutkan</button>
+    </section>
+
+    <section class="card" data-page="3">
+      <div class="eyebrow">pesan terakhir</div>
+      <div class="ornament">❀</div>
+      <h1>Maaf, ya.</h1>
+      <p>Aku tidak meminta semuanya langsung kembali seperti semula. Aku hanya ingin kamu tahu bahwa permintaan maaf ini sungguh-sungguh.</p>
+      <button id="forgiveBtn" onclick="showThanks()">Maafin aku ya</button>
+      <div class="message" id="thanks" role="status">Terima kasih sudah mau membuka hatimu lagi. Apa pun yang kamu rasakan, aku akan menghargai waktumu. ♡</div>
+      <button id="restartBtn" style="display:none" onclick="goTo(0)">Baca lagi</button>
+    </section>
+    <div class="dots" aria-label="Kemajuan halaman">
+      <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+  </main>
+  <script>
+    function goTo(page) {
+      document.querySelectorAll('.card').forEach((card, i) => card.classList.toggle('active', i === page));
+      document.querySelectorAll('.dot').forEach((dot, i) => dot.classList.toggle('active', i === page));
+      if (page === 3) {
+        document.getElementById('thanks').classList.remove('show');
+        document.getElementById('forgiveBtn').style.display = 'inline-block';
+        document.getElementById('restartBtn').style.display = 'none';
+      }
+    }
+    function showThanks() {
+      document.getElementById('thanks').classList.add('show');
+      document.getElementById('forgiveBtn').style.display = 'none';
+      document.getElementById('restartBtn').style.display = 'inline-block';
+    }
+  </script>
+</body>
+</html>
